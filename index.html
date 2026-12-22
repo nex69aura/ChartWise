@@ -148,7 +148,7 @@ const $=i=>document.getElementById(i);
 // Installer links go here once they are hosted. Every update adds a line at the top of RELEASES.
 const LINKS={win:"https://github.com/nex69aura/chartwise/releases/latest/download/ChartWise-Setup.exe",linux:"https://github.com/nex69aura/chartwise/releases/latest/download/ChartWise-Linux.tar.xz",mac:""};
 const RELEASES=[
-["1.3.1","December 22, 2026",["ChartWise tells you when a new version is out","Everything is unlocked, with no plans or online accounts","Sign in with your own Claude plan through Claude's own window","Old saved Claude sign-ins are deleted"]],
+["1.3.2","December 22, 2026",["Connect Coinbase by dropping in one file","ChartWise tells you when a new version is out","Everything is unlocked, with no plans or online accounts","Sign in with your own Claude plan through Claude's own window","Old saved Claude sign-ins are deleted"]],
 ["1.2","December 22, 2026",["Seven more brokers: Alpaca, Tradier, tastytrade, Public, Kraken, Gemini and OANDA","A TradingView chart next to the order box","First Linux version"]],
 ["1.1","December 22, 2026",["Portfolio, morning briefing and phone alerts","Share strategies with friends","Pick your Obsidian vault inside the app"]]];
 $("rels").innerHTML=RELEASES.map(([v,d,n])=>`<div class="rel"><div><span class="big">${v}</span><p>${d}</p></div><ul>${n.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
