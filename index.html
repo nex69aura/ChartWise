@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>ChartWise</title>
+<meta name="claude:search" content="Official website for ChartWise, a desktop app where an AI reads trading charts using your own rules. Visitors replay an example candlestick chart, try the two-approvals trade check, see app screens, the brokers it works with, see what is new in each version, pick a Windows, Linux or Mac download, and read the risk notes. Bold ink, mint, white and coral bands with a big candle chart. Product landing page, app homepage.">
+<meta name="description" content="ChartWise is a desktop app where an AI reads charts by your rules. Practice with paper money, test every strategy, and keep control of every dollar.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/plex.woff2) format("woff2");font-weight:100 700;font-display:swap}
+:root{color-scheme:dark;--ink:#0e1113;--panel:#171c1f;--line:#2b3338;--text:#eef2f3;--soft:#aeb8bd;--mint:#43c89a;--coral:#f4766f;--paper:#f4f7f5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--text);font:17px/1.55 Plex,"IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Archivo,"Arial Black",system-ui,sans-serif;font-stretch:118%;font-weight:750;line-height:1.04;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,54px)}h3{font-size:21px;line-height:1.2;letter-spacing:-.01em}p{margin:0;max-width:62ch}
+a{color:inherit}img{max-width:100%;display:block}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}.in{max-width:1240px;margin:auto}
+.mint{background:var(--mint);color:var(--ink)}.paper{background:var(--paper);color:var(--ink)}.coral{background:var(--coral);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:6px;background:var(--text);color:var(--ink);font-weight:650;text-decoration:none;border:0;font-size:17px;font-family:inherit;cursor:pointer}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.btn:hover{opacity:.86}
+:focus-visible{outline:3px solid #8fbcff;outline-offset:3px}.mint :focus-visible,.paper :focus-visible,.coral :focus-visible{outline-color:var(--ink)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--ink);padding:0 max(5vw,18px)}nav .in{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:750 20px Archivo,system-ui,sans-serif;font-stretch:112%;text-decoration:none;margin-right:auto}
+nav a:not(.logo,.btn){text-decoration:none;color:var(--soft);padding:12px 0}nav a:hover{color:var(--text)!important}nav .btn{white-space:nowrap;min-height:44px;padding:0 18px;font-size:16px}nav .btn:hover{color:var(--ink)!important}
+.acct{background:none;border:0;color:var(--text);font:600 16px Plex,system-ui;min-height:44px;padding:0 4px;cursor:pointer;white-space:nowrap}@media(max-width:940px){nav a:not(.logo,.btn){display:none}nav .in{gap:14px}}.logo svg{flex:none}@media(max-width:400px){nav .in{gap:10px}nav .btn{padding:0 10px;font-size:15px}.logo{font-size:17px;gap:6px}.logo svg{width:24px}}
+</style>
+<nav><div class="in"><a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M6 6v18M15 3v20M24 8v17" stroke="#eef2f3" stroke-width="1.6"/><rect x="3" y="12" width="6" height="9" fill="#f4766f"/><rect x="12" y="7" width="6" height="11" fill="#43c89a"/><rect x="21" y="11" width="6" height="8" fill="#43c89a"/></svg>ChartWise</a>
+<a href="#decide">How it decides</a><a href="#app">The app</a><a href="#teach">Teach it</a><a href="#brokers">Brokers</a><a href="#new">What's new</a><a class="btn" href="#get">Get the app</a></div></nav>
+
+<style>
+.hero{position:relative;overflow:hidden}.hero .say{padding:clamp(28px,4vw,56px) max(5vw,18px,calc(50vw - 620px)) 0;position:relative;z-index:2;pointer-events:none}.say>*{pointer-events:auto}
+h1{font-size:clamp(40px,6.6vw,88px);max-width:11ch}.say p{margin:22px 0 26px;font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:40ch}.cta{display:flex;flex-wrap:wrap;gap:12px}
+#chart{display:block;width:100%;height:clamp(330px,60vh,600px);touch-action:pan-y}
+.read{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,420px);gap:14px 40px;align-items:center;padding:18px max(5vw,18px,calc(50vw - 620px)) 26px;border-top:1px solid var(--line);background:var(--panel)}
+#say{min-height:3.1em;font-size:18px}#say b{color:var(--text)}.read label{display:grid;gap:4px;font-size:15px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft);grid-column:1/-1;max-width:none}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--mint);cursor:pointer}
+@media(min-width:900px){#chart{margin-top:clamp(-250px,-16vw,-150px);height:clamp(330px,54vh,560px)}}
+@media(max-width:700px){.read{grid-template-columns:minmax(0,1fr)}#chart{margin-top:10px;height:300px}}
+</style>
+<header class="hero" id="top"><div class="say"><h1>The AI that trades by your rules</h1><p>ChartWise reads the chart, checks it against your strategy, and tells you why. Start with fake money, then use the broker you already have.</p><div class="cta"><a class="btn" href="#get">Get ChartWise</a><a class="btn line" href="#decide">See how it decides</a></div></div>
+<svg id="chart" role="img" aria-label="Example candlestick chart: price dips under an old low, jumps up leaving a gap, returns to the gap, then rises"></svg>
+<div class="read"><p id="say" aria-live="polite">Price dips under an old low, jumps, and leaves a gap.</p><label for="play">Drag to replay the chart<input id="play" type="range" min="6" max="39" value="39"></label><p class="note">Example chart with made-up prices. Setups like this also fail, which is why every trade has a stop loss.</p></div></header>
+
+<style>
+#decide .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,90px);align-items:center}#decide h2+p{margin:20px 0}
+.gate{background:var(--ink);color:var(--text);border-radius:10px;padding:clamp(20px,3vw,36px);display:grid;gap:18px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.vote{min-height:112px;text-align:left;border:0;border-radius:8px;padding:16px;font:inherit;cursor:pointer;background:#2a3237;color:var(--text);display:flex;flex-direction:column;justify-content:space-between;transition:background .2s}
+.vote strong{font:750 30px Archivo,system-ui;font-stretch:118%}.vote[aria-pressed=true]{background:var(--mint);color:var(--ink)}
+#out{font-size:18px;min-height:3.1em}.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.money label{font-size:15px;color:var(--soft);display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.money input{width:100%;height:46px;border-radius:6px;border:1px solid #57636a;background:#1d2327;color:var(--text);font:600 18px Plex,system-ui;padding:0 12px}
+.bar{display:flex;height:16px;border-radius:3px;overflow:hidden;gap:3px}.bar i:first-child{background:var(--coral)}.bar i:last-child{background:var(--mint)}
+@media(max-width:860px){#decide .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band mint" id="decide"><div class="in"><div><h2>No trade without two yeses</h2><p>The auto trader buys only when your tested strategy finds a setup and the AI agrees. If either one says no, your money stays put.</p><p>You choose the dollars. The stop loss and take profit go to Coinbase with the order, so they stay in place even if your computer turns off.</p></div>
+<div class="gate"><p>Tap each one to change its answer.</p><div class="two"><button class="vote" id="v1" aria-pressed="true"><span>Your strategy</span><strong>Yes</strong></button><button class="vote" id="v2" aria-pressed="false"><span>The AI</span><strong>No</strong></button></div><p id="out" aria-live="polite">No trade. The AI turned it down and wrote down why.</p>
+<div class="money"><label for="size">Trade size, $<input id="size" type="number" inputmode="decimal" min="1" value="250"></label><label for="stop">Stop loss, $<input id="stop" type="number" inputmode="decimal" min="1" value="10"></label><label for="take">Take profit, $<input id="take" type="number" inputmode="decimal" min="1" value="20"></label></div><div class="bar" id="bar" aria-hidden="true"><i></i><i></i></div><p id="calc"></p></div></div></section>
+
+<style>
+#app .top{display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between;align-items:end;margin-bottom:32px}.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button{min-height:46px;padding:0 18px;border-radius:6px;border:0;background:#242b30;color:var(--text);font:600 16px Plex,system-ui;cursor:pointer}.tabs button[aria-selected=true]{background:var(--text);color:var(--ink)}
+.shot{border-radius:10px;overflow:hidden;background:#14181b;border:1px solid var(--line)}.shot img{width:100%;height:auto}.under{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;margin-top:18px}.under p:last-child{font-size:15px;color:var(--soft)}
+.more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:64px;padding-top:36px;border-top:1px solid var(--line)}.more p{color:var(--soft);margin-top:8px;font-size:16px}
+@media(max-width:900px){.more{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.shot{overflow-x:auto}.shot img{width:820px;max-width:none}}@media(max-width:480px){.more{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="app"><div class="in"><div class="top"><h2>It tells you when your strategy is bad</h2><div class="tabs" role="tablist" aria-label="App screens"><button role="tab" id="t0" aria-selected="true" aria-controls="pane">Backtest</button><button role="tab" id="t1" aria-selected="false" aria-controls="pane">Your rules</button><button role="tab" id="t2" aria-selected="false" aria-controls="pane">Charts</button></div></div>
+<div id="pane" role="tabpanel" aria-labelledby="t0"><div class="shot"><img id="shot" src="img/test.webp" width="1500" height="836" alt="Backtest result in ChartWise showing a strategy that lost money"></div><div class="under"><p id="cap">This one lost money over 89 trades, and the app says so in plain words, with fees counted.</p><p>Real app screens, running on made-up test prices.</p></div></div>
+<div class="more"><div><h3>Paper trading</h3><p>Practice with $100,000 of fake money, by hand or on autopilot.</p></div><div><h3>Market scanner</h3><p>Search many coins at once for the move or pattern you want.</p></div><div><h3>Morning briefing</h3><p>What moved, key levels, news and today's events, at the time you pick.</p></div><div><h3>Market replay</h3><p>Go back in time and trade old charts candle by candle.</p></div></div></div></section>
+
+<style>
+#teach .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}#teach h2+p{margin:20px 0 28px}#web{width:100%;height:auto;display:block;margin:-10px}
+#teach ol{margin:0;padding:0;list-style:none;display:grid;gap:18px}#teach li{padding-left:22px;border-left:0;position:relative}#teach li::before{content:"";position:absolute;left:0;top:8px;width:10px;height:10px;background:var(--mint)}
+@media(max-width:860px){#teach .in{grid-template-columns:minmax(0,1fr)}#web{order:2}}
+</style>
+<section class="band paper" id="teach"><div class="in"><svg id="web" viewBox="0 0 640 520" role="img" aria-label="A web of linked notes: your notes, a course and past trades connect to methods, coins and strategies"></svg>
+<div><h2>Teach it what you know</h2><p>Give it a course, a video or your own notes. ChartWise pulls out the trading rules and waits for your OK.</p><ol><li><h3>You approve every rule</h3><p>Only the ones you accept reach the AI.</p></li><li><h3>It learns from finished trades</h3><p>After each trade it looks at the chart and writes itself a short note for next time.</p></li><li><h3>It all lives in Obsidian</h3><p>Connect your vault and browse everything it knows as linked notes.</p></li></ol></div></div></section>
+
+<style>
+#safe .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px)}#safe h2+p{margin-top:20px}.stopb{margin:30px 0 0;width:min(230px,60vw);display:block}
+#safe dl{margin:0;display:grid}#safe dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px 28px;padding:20px 0;border-top:2px solid var(--ink)}dt{font:750 20px/1.2 Archivo,system-ui;font-stretch:112%}dd{margin:0}
+@media(max-width:860px){#safe .in,#safe dl div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band coral" id="safe"><div class="in"><div><h2>You can always stop it</h2><p>One red button is on every screen. It halts trading and cancels open orders. It never sells coins you own.</p><svg class="stopb" viewBox="0 0 230 210" aria-hidden="true"><ellipse cx="124" cy="176" rx="100" ry="26" fill="#b94640"/><path d="M15 128v26c0 24 44 42 98 42s98-18 98-42v-26z" fill="#0e1113"/><ellipse cx="113" cy="128" rx="98" ry="40" fill="#2b3338"/><path d="M47 78v44c0 16 30 28 66 28s66-12 66-28V78z" fill="#b92f2a"/><path d="M47 78v44c0 10 12 19 30 24V88z" fill="#96211d"/><ellipse cx="113" cy="78" rx="66" ry="28" fill="#e8463f"/><ellipse cx="98" cy="70" rx="34" ry="10" fill="#ff8a84"/></svg></div>
+<dl><div><dt>Real money starts off</dt><dd>You type REAL MONEY to turn it on, and confirm each order you place yourself.</dd></div><div><dt>Daily loss limit</dt><dd>Hit your limit and the auto trader stops. It stays stopped until you start it again.</dd></div><div><dt>It can't move your money out</dt><dd>ChartWise has no way to withdraw. It also refuses Coinbase, Kraken and Gemini keys that allow it.</dd></div><div><dt>Your keys stay home</dt><dd>Keys, trades and notes are stored on your own computer.</dd></div><div><dt>Your own Claude</dt><dd>You sign in with your own Claude plan and choose how much of it the app can use.</dd></div></dl></div></section>
+
+<style>
+#brokers .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}#brokers h2+p{margin:20px 0}
+.kinds{display:grid;gap:26px}.kinds p{font-weight:650;margin-bottom:10px}.kinds ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}.kinds li{font:750 clamp(20px,2.3vw,30px)/1 Archivo,system-ui;font-stretch:112%;padding:16px 20px;border-radius:8px;background:var(--ink);color:var(--text)}
+@media(max-width:860px){#brokers .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band mint" id="brokers"><div class="in"><div><h2>Bring your own broker</h2><p>Sign in with your own account and trade from one screen, next to a TradingView chart. One set of limits covers every broker together.</p><p>ChartWise asks before every order you place, and never sends one twice.</p></div>
+<div class="kinds"><div><p>Stocks</p><ul><li>Alpaca</li><li>Tradier</li><li>tastytrade</li><li>Public</li></ul></div><div><p>Crypto</p><ul><li>Coinbase</li><li>Kraken</li><li>Gemini</li></ul></div><div><p>Forex</p><ul><li>OANDA</li></ul></div></div></div></section>
+
+<style>
+#new .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 80px}#new h2+p{margin-top:18px;color:var(--soft)}.rel{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:8px 28px;padding:26px 0;border-top:1px solid var(--line)}.rel:first-child{padding-top:0;border:0}.rel .big{font-size:44px}.rel p{color:var(--soft);font-size:15px;margin-top:6px}.rel ul{margin:0;padding-left:20px;display:grid;gap:8px}
+@media(max-width:860px){#new .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.rel{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="new"><div class="in"><div><h2>What's new</h2><p>Every version of ChartWise and what changed in it.</p></div><div id="rels"></div></div></section>
+
+<style>
+#get{text-align:center;padding-bottom:0;overflow:hidden}#get p{margin:18px auto 26px}#get .btn{background:var(--ink);color:var(--text)}.os{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:left}.os>div{background:var(--ink);color:var(--text);border-radius:10px;padding:22px;display:flex;flex-direction:column}#get .os p{margin:4px 0 22px;color:var(--soft)}#get .os .btn{margin-top:auto;background:var(--text);color:var(--ink)}#get .os .btn:not([href]){background:#2a3237;color:var(--soft);cursor:default;opacity:1}.os>.yours{box-shadow:0 0 0 4px var(--paper)}@media(max-width:640px){.os{grid-template-columns:minmax(0,1fr)}}#get small{display:block;margin-top:16px;font-size:15px}
+.row{display:flex;align-items:end;justify-content:center;gap:clamp(6px,1.4vw,18px);height:clamp(150px,20vw,260px);margin:44px -10px 0}.row i{flex:1;max-width:54px;background:var(--ink);position:relative}.row i::before{content:"";position:absolute;left:calc(50% - 1.5px);width:3px;top:-26px;height:26px;background:var(--ink)}
+</style>
+<section class="band coral" id="get"><div class="in"><h2>Get ChartWise</h2><p>Pick your computer. It installs like any other app and opens in its own window.</p>
+<div class="os"><div data-os="win"><h3>Windows</h3><p>10 and 11</p><a class="btn">Opens soon</a></div><div data-os="linux"><h3>Linux</h3><p>64-bit</p><a class="btn">Opens soon</a></div><div data-os="mac"><h3>Mac</h3><p>In the works</p><a class="btn">Coming later</a></div></div>
+<small>You must be 18 or older to trade real money. Paper trading uses fake money only.</small></div><div class="row" id="row" aria-hidden="true"></div></section>
+
+<style>
+#faq .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 80px}details{border-top:1px solid #b9c3be}details:last-child{border-bottom:1px solid #b9c3be}summary{cursor:pointer;padding:18px 0;font-weight:650;font-size:19px;min-height:44px}details p{padding-bottom:20px}
+@media(max-width:860px){#faq .in{grid-template-columns:minmax(0,1fr)}}
+footer{padding:48px max(5vw,18px) 56px}footer .in{display:grid;gap:22px}footer p{color:var(--soft);font-size:15px;max-width:95ch}footer details{border-color:var(--line)!important}footer section{padding-bottom:20px}footer section p{padding:5px 0}footer h3{margin:12px 0 4px}footer b{color:var(--text)}
+</style>
+<section class="band paper" id="faq"><div class="in"><h2>Questions</h2><div>
+<details open><summary>Will it make me money?</summary><p>Nobody can promise that. ChartWise helps you test ideas first, but you can lose some or all of what you trade.</p></details>
+<details><summary>Do I need to pay for Claude?</summary><p>The AI features use your own Claude account or key. Charts, rule-based strategies, paper trading and backtesting work without it.</p></details>
+<details><summary>What can I trade with real money?</summary><p>Stocks, crypto and forex, through your own account at one of the brokers above. The auto trader works with Coinbase crypto only.</p></details>
+<details><summary>Does my computer have to stay on?</summary><p>To find new trades, yes. Auto trades that are already open keep their stop loss and take profit at Coinbase either way.</p></details>
+<details><summary>Can I share a strategy with a friend?</summary><p>Yes. Export it as a file, and your friend can import it into their own copy. No keys or trades are included.</p></details>
+<details><summary>Is there a phone app?</summary><p>Not yet. ChartWise runs on your computer and can send trade and price alerts to your phone.</p></details></div></div></section>
+<footer><div class="in"><a class="logo" href="#top">ChartWise</a><p>Trading involves risk and you can lose money. ChartWise is software, not a financial advisor, and nothing here is advice to buy or sell. Backtests and past results do not promise future results. ChartWise is not affiliated with or endorsed by Alpaca, Tradier, tastytrade, Public, Coinbase, Kraken, Gemini, OANDA, TradingView, Anthropic or Obsidian.</p><details id="legal"><summary>Terms, privacy and risk</summary><section><h3>Terms of Use</h3>
+<p>ChartWise is software that helps you study markets, test trading ideas and, if you choose, place orders in your own brokerage or exchange account. By using ChartWise you agree to these terms.</p>
+<p><b>Not financial advice.</b> Nothing in ChartWise, including anything its AI writes, is investment, financial, tax or legal advice, or a recommendation to buy or sell anything. You make your own decisions and are responsible for them.</p>
+<p><b>Who can use it.</b> You must be at least 18 and allowed to trade where you live. Exchanges such as Coinbase set their own rules, and ChartWise does not get around them.</p>
+<p><b>Your accounts and keys.</b> You connect your own exchange, broker and AI accounts. You are responsible for them, for the permissions you give, and for every order placed with them, including orders placed by the auto trader you turn on.</p>
+<p><b>No guarantee.</b> ChartWise is provided as it is. Prices can be late or wrong, software can fail, and the AI can be mistaken. To the extent the law allows, ChartWise is not liable for trading losses or for indirect losses of any kind.</p>
+<p><b>Fair use.</b> Do not misuse the app, try to break its limits, resell it, or use it to break any law.</p>
+<p>We may update these terms; if the change matters, the app asks you to accept the new version.</p>
+</section>
+<section><h3>Privacy Policy</h3>
+<p><b>What stays on your computer.</b> Your trades, strategies, notes, settings and any keys you enter (Coinbase, Claude and others) are stored only on your own computer.</p>
+<p><b>What we hold.</b> Nothing. This copy has no online account and sends nothing to its maker.</p>
+<p><b>AI.</b> When you use AI features, the chart data and text needed for that request are sent to Anthropic through your own Claude plan or key, under Anthropic's terms.</p>
+<p><b>Problem reports.</b> If you send a problem report, it includes what you write and, only if you tick the box, recent app logs. Logs never include your keys.</p>
+</section>
+<section><h3>Risk Disclosure</h3>
+<p>Trading crypto, stocks, forex and futures is risky. Prices can move fast and you can lose some or all of the money you trade. Only trade money you can afford to lose.</p>
+<p>Backtests, paper trading and past results do not promise future results. Strategies that worked before can stop working.</p>
+<p>Automated trading can place orders while you are away. Stop losses can fill at worse prices than set, especially in fast markets. Use small amounts, set your limits, and watch your account.</p>
+</section></details></div></footer>
+
+
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// Installer links go here once they are hosted. Every update adds a line at the top of RELEASES.
+const LINKS={win:"https://github.com/nex69aura/chartwise/releases/latest/download/ChartWise-Setup.exe",linux:"https://github.com/nex69aura/chartwise/releases/latest/download/ChartWise-Linux.tar.xz",mac:""};
+const RELEASES=[
+["1.3.1","December 22, 2026",["ChartWise tells you when a new version is out","Everything is unlocked, with no plans or online accounts","Sign in with your own Claude plan through Claude's own window","Old saved Claude sign-ins are deleted"]],
+["1.2","December 22, 2026",["Seven more brokers: Alpaca, Tradier, tastytrade, Public, Kraken, Gemini and OANDA","A TradingView chart next to the order box","First Linux version"]],
+["1.1","December 22, 2026",["Portfolio, morning briefing and phone alerts","Share strategies with friends","Pick your Obsidian vault inside the app"]]];
+$("rels").innerHTML=RELEASES.map(([v,d,n])=>`<div class="rel"><div><span class="big">${v}</span><p>${d}</p></div><ul>${n.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+const ua=navigator.userAgent,mine=/iPhone|iPad|Android/.test(ua)?"":/Windows/.test(ua)?"win":/Mac/.test(ua)?"mac":/Linux/.test(ua)?"linux":"";
+document.querySelectorAll(".os>div").forEach(d=>{const k=d.dataset.os,a=d.querySelector("a");if(LINKS[k]){a.href=LINKS[k];a.textContent="Download"}if(k==mine){d.classList.add("yours");d.querySelector("p").textContent+=", this computer"}});
+// example candles: [open, high, low, close]
+const cl=[38,42,36,33,37,41,44,40,35,31,34,39,42,38,34,32,33,30,26,24,29,41,50,53,49,44,42,48,56,60,57,63,69,72,69,76,81,79,86,90];
+const C=cl.map((c,i)=>{const o=i?cl[i-1]:35,a=1+((i*37)%11)/5,b=1+((i*53)%9)/4;return[o,Math.max(o,c)+a,Math.min(o,c)-b,c]});
+C[9][2]=28;C[17][2]=28.6;C[18]=[30,31,25,26];C[19]=[26,27,17,24];C[20]=[24,31,23,30];C[21]=[30,43,29,42];C[22]=[42,52,39,50];C[25][2]=40;C[26]=[44,45,35,42];
+const old=Math.min(...C.slice(0,17).map(c=>c[2])),sweep=C.findIndex((c,i)=>i>16&&c[2]<old);
+const g=[C[20][1],C[22][2]],entry=C.findIndex((c,i)=>i>22&&c[2]<=g[1]),buy=C[entry][3],sl=17,tp=buy+2*(buy-sl);
+const hit=C.findIndex((c,i)=>i>entry&&c[1]>=tp);
+const svg=$("chart"),play=$("play");let n=+play.value;
+function draw(){const W=svg.clientWidth,H=svg.clientHeight,small=W<700,pad=small?10:W*.03,right=small?14:W*.05,s=(W-pad-right)/C.length,Y=v=>H-24-(v-10)/(96-10)*(H-54),X=i=>pad+s*(i+.5),bw=Math.max(3,s*.62),fs=small?13:16;
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);let h="";
+ const text=(x,y,t,f,a="start")=>`<text x="${x}" y="${y}" fill="${f}" font-size="${fs}" font-weight="600" text-anchor="${a}">${t}</text>`;
+ if(n>=9)h+=`<path d="M${X(9)} ${Y(old)}H${X(Math.min(n,sweep+1))}" stroke="#aeb8bd" stroke-width="2" stroke-dasharray="5 5"/>`+text(X(2),Y(old)+fs+8,"Old low","#aeb8bd");
+ if(n>=22)h+=`<rect x="${X(20)}" y="${Y(g[1])}" width="${X(Math.min(Math.max(n,24),entry+1))-X(20)}" height="${Y(g[0])-Y(g[1])}" fill="#8fbcff" opacity=".32"/>`;
+ if(n>=entry){const e=X(Math.min(n,hit>0?hit:n)+.5),x=X(entry);h+=`<rect x="${x}" y="${Y(tp)}" width="${Math.max(0,e-x)}" height="${Y(buy)-Y(tp)}" fill="#43c89a" opacity=".16"/><rect x="${x}" y="${Y(buy)}" width="${Math.max(0,e-x)}" height="${Y(sl)-Y(buy)}" fill="#f4766f" opacity=".2"/>`}
+ C.slice(0,n+1).forEach((c,i)=>{const u=c[3]>=c[0],f=u?"#43c89a":"#f4766f",y=Y(Math.max(c[0],c[3])),t=Math.max(2,Math.abs(Y(c[0])-Y(c[3])));h+=`<path d="M${X(i)} ${Y(c[1])}V${Y(c[2])}" stroke="${f}" stroke-width="${small?1.5:3}"/><rect x="${X(i)-bw/2}" y="${y}" width="${bw}" height="${t}" fill="${f}"/>`});
+ if(n>=sweep)h+=text(X(sweep)-s,Y(17)+4,"Sweep","#eef2f3","end");
+ if(n>=22)h+=text(X(20)-6,Y((g[0]+g[1])/2)+5,"Gap","#8fbcff","end");
+ if(n>=entry+4){h+=text(X(entry)+6,Y(sl)-8,"Stop loss","#ff9c96");h+=text(X(entry)+6,Y(tp)+fs+6,"Take profit","#7fe0bd")}
+ svg.innerHTML=h}
+const say=()=>{$("say").innerHTML=n<sweep?"<b>Waiting.</b> Price is moving sideways above an old low. No setup yet.":n<22?"<b>A sweep.</b> Price dipped under the old low, then closed back above it.":n<entry?"<b>A fast move up left a gap.</b> The rules now wait for price to come back to it.":n<hit?"<b>Setup found.</b> Price returned to the gap. The stop loss sits at the sweep, the target at twice the risk.":"<b>Target reached.</b> This time the setup worked, and the trade closed at the take profit."};
+let timer;const show=v=>{n=v;draw();say()};
+play.addEventListener("input",()=>{clearInterval(timer);show(+play.value)});
+svg.addEventListener("pointermove",e=>{if(e.pointerType!="mouse")return;clearInterval(timer);const r=svg.getBoundingClientRect();play.value=Math.round((e.clientX-r.left)/r.width*42);show(+play.value)});
+const ro=new ResizeObserver(draw);ro.observe(svg);show(n);
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){let k=14;timer=setInterval(()=>{play.value=k;show(k);if(k++>=39)clearInterval(timer)},130)}
+// two votes
+const V=[$("v1"),$("v2")],on=b=>b.getAttribute("aria-pressed")=="true";
+const judge=()=>{const[a,b]=V.map(on);$("out").textContent=a&&b?"Trade. Both agree, so it buys with your stop loss and take profit attached.":a?"No trade. The AI turned it down and wrote down why.":b?"No trade. The AI likes it, but your strategy found no setup.":"No trade. Neither one sees a reason to buy."};
+V.forEach(b=>b.addEventListener("click",()=>{const v=!on(b);b.setAttribute("aria-pressed",v);b.querySelector("strong").textContent=v?"Yes":"No";judge()}));
+const calc=()=>{const[z,s,t]=["size","stop","take"].map(i=>+$(i).value);const ok=z>0&&s>0&&t>0,p=x=>(x/z*100).toFixed(1).replace(/\.0$/,"")+"%";
+ $("calc").textContent=!ok?"Enter an amount above zero in each box.":s>=z?"The stop loss has to be smaller than the trade.":`A ${p(s)} drop closes the trade near a $${s} loss. A ${p(t)} rise closes it near a $${t} gain. Fees are extra, and fast markets can fill worse.`;
+ const[a,b]=$("bar").children;a.style.flex=ok?s:1;b.style.flex=ok?t:1};
+["size","stop","take"].forEach(i=>$(i).addEventListener("input",calc));calc();
+// screens
+const S=[["test",836,"Backtest result in ChartWise showing a strategy that lost money","This one lost money over 89 trades, and the app says so in plain words, with fees counted."],["rules",742,"Strategy library with one strategy's full rules","Every rule is written out, including the strategy's known limits. Use an example or build your own."],["chart",928,"Bitcoin chart with moving averages in ChartWise","Charts update live from Coinbase, or switch to TradingView inside the app."]];
+S.forEach((x,i)=>$("t"+i).addEventListener("click",()=>{S.forEach((_,j)=>$("t"+j).setAttribute("aria-selected",i==j));$("pane").setAttribute("aria-labelledby","t"+i);const m=$("shot");m.width=i==2?1300:1500;m.height=x[1];m.src=`img/${x[0]}.webp`;m.alt=x[2];$("cap").textContent=x[3]}));
+// linked notes
+const N=[[320,250,46,"What it knows",1],[150,130,26,"Your notes"],[480,110,30,"Methods"],[540,300,24,"Coins"],[390,430,30,"Strategies"],[130,370,28,"Finished trades"],[290,70,18,"A course"],[590,190,12,""],[60,230,12,""],[230,470,14,""],[540,420,12,""],[70,80,10,""],[400,40,9,""],[40,440,10,""],[610,70,10,""]],E=[[0,1],[0,2],[0,3],[0,4],[0,5],[1,2],[6,2],[1,6],[3,4],[4,5],[2,3],[7,2],[7,3],[8,1],[8,5],[9,5],[9,4],[10,3],[10,4],[11,1],[12,6],[12,2],[13,5],[14,2]];
+$("web").innerHTML=E.map(([a,b])=>`<path d="M${N[a][0]} ${N[a][1]}L${N[b][0]} ${N[b][1]}" stroke="#0e1113" stroke-width="2" opacity=".35"/>`).join("")+N.map(([x,y,r,t,m],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${m?"#0e1113":i%4==1?"#f4766f":"#43c89a"}"/>${t?`<text x="${x}" y="${y+r+22}" text-anchor="middle" font-size="19" font-weight="650" fill="#0e1113" stroke="#f4f7f5" stroke-width="6" paint-order="stroke">${t}</text>`:""}`).join("");
+$("row").innerHTML=[22,34,28,42,36,50,44,38,54,62,52,68,60,74,70,84].map(v=>`<i style="height:${v}%"></i>`).join("");
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
